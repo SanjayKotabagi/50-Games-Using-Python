@@ -17,11 +17,18 @@ for row in range(rows):
 for word in words_to_find:
     direction = random.choice(["horizontal", "vertical"])
     if direction == "horizontal":
+        # Skip word if too long for horizontal placement
+        if len(word) > cols:
+            print(f"Skipping '{word}' horizontally: word too long for {cols} columns")
+            continue
         row = random.randint(0, rows - 1)
         col = random.randint(0, cols - len(word))
         for i in range(len(word)):
             grid[row][col + i] = word[i]
-    else:
+    else: # skip word if too long for vertical placement
+        if len(word) > rows:
+            print(f"Skipping '{word}' vertically: word too long for {rows} rows")
+            continue
         row = random.randint(0, rows - len(word))
         col = random.randint(0, cols - 1)
         for i in range(len(word)):
