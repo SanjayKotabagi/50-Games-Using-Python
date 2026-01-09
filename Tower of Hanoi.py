@@ -46,11 +46,15 @@ def draw_disk(tower_index):
         pygame.draw.rect(screen, disk_color, (disk_x, disk_y, disk_width, DISK_HEIGHT))
 
 def move_disk(source, target):
-    if towers[source]:
-        disk = towers[source].pop()
-        towers[target].append(disk)
-        return True
-    return False
+    if not towers[source]:
+        print("No disk to move")
+        return False
+    if towers[target] and towers[target][-1] > towers[source][-1]:
+        print("Can't place disk on smaller disk!")
+        return False
+    disk = towers[source].pop()
+    towers[target].append(disk)
+    return True
 
 def is_winning_state():
     return len(towers[0]) == 0 and len(towers[1]) == 0
